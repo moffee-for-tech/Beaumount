@@ -1,0 +1,398 @@
+/* Smooth interactive transitions & IX3-matched animation states */
+
+/* Background video cover behavior */
+.w-background-video > video,
+video.cover-video {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+/* SplitText line mask helper */
+.split-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Nav link dual-text hover */
+.nav-link {
+  overflow: hidden;
+}
+
+.nav-link-text.is-1st,
+.nav-link-text.is-2nd {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-text.is-2nd {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.nav-link:hover .nav-link-text.is-1st {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.nav-link:hover .nav-link-text.is-2nd {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Nav more link icon hover (t-25cfcdd5) */
+.nav-more-link {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-more-link-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.nav-more-link:hover .nav-more-link-icon {
+  transform: translateX(4px);
+}
+
+/* Button dual-text & icon hover (t-3ee7da22) */
+.button {
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button-text.is-1st,
+.button-text.is-2nd {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button-text.is-2nd {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.button:hover .button-text.is-1st {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.button:hover .button-text.is-2nd {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+.button-icon-bg {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button:hover .button-icon-bg {
+  transform: rotate(180deg);
+}
+
+.button-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button:hover .button-icon {
+  transform: translate(2px, -2px);
+}
+
+/* Mega menu link hover lines & icon (t-7e3a4a61) */
+.mega-menu-link {
+  overflow: hidden;
+}
+
+.mega-menu-link-line-1st {
+  transform: translateX(0%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mega-menu-link:hover .mega-menu-link-line-1st {
+  transform: translateX(100%);
+}
+
+.mega-menu-link-line-2nd {
+  transform: translateX(-100%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.mega-menu-link:hover .mega-menu-link-line-2nd {
+  transform: translateX(0%);
+}
+
+.mega-menu-link-icon {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.mega-menu-link:hover .mega-menu-link-icon {
+  transform: rotate(90deg);
+}
+
+/* Burger menu hover wipe (t-232c1b07) */
+.burger-menu-bg {
+  transform: translateX(-100%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.burger-menu:hover .burger-menu-bg,
+.burger-menu.is-open .burger-menu-bg {
+  transform: translateX(0%);
+  opacity: 1;
+}
+
+.burger-menu-line,
+.burger-menu-line-2 {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  transform-origin: center center;
+}
+
+.burger-menu.is-open .burger-menu-line {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.burger-menu.is-open .burger-menu-line-2 {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Gallery work link hover wipe & icon (t-87d8c1cb) */
+.gallery-work-link-block {
+  overflow: hidden;
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+
+.gallery-work-link-bg {
+  transform: translateX(-100%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.gallery-work-link-block:hover .gallery-work-link-bg {
+  transform: translateX(0%);
+  opacity: 1;
+}
+
+.gallery-work-link-icon {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+
+.gallery-work-link-block:hover .gallery-work-link-icon {
+  transform: rotate(90deg);
+}
+
+/* Contact link block hover wipe (t-f31320db) */
+.contact-link-block {
+  overflow: hidden;
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+
+.contact-link-bg {
+  transform: translateY(100%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.contact-link-block:hover .contact-link-bg {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+.contact-link-text.is-1st {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-link-block:hover .contact-link-text.is-1st {
+  transform: scale(1.08);
+}
+
+/* Hero salon link hover wipe (t-553a08bb) */
+.hero-salon-link {
+  overflow: hidden;
+}
+
+.hero-salon-bg {
+  transform: translateY(100%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.hero-salon-link:hover .hero-salon-bg {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Service listing fullscreen hover wipe (t-449ad242) */
+.service-listing-link {
+  overflow: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.listing-color-animation,
+.service-listing-bg-color {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.service-listing-link .listing-color-animation {
+  transform: translateY(100%);
+}
+
+.service-listing-link:hover .listing-color-animation {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+.service-listing-large-title {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+.service-listing-link:hover .service-listing-large-title {
+  transform: translateX(10px);
+}
+
+/* Specialty, Gallery, Lightbox & Blog card image hover zoom */
+.specialty-link .cover-image,
+.gallery-work-link-block .cover-image,
+.large-listing-item .cover-image,
+.lightbox-link .lightbox-image {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.specialty-link:hover .cover-image,
+.gallery-work-link-block:hover .cover-image,
+.large-listing-item:hover .cover-image,
+.lightbox-link:hover .lightbox-image {
+  transform: scale(1.04);
+}
+
+/* Footer & Menu links */
+.footer-main-link:hover,
+.footer-contact-link:hover,
+.menu-main-link:hover,
+.menu-small-link:hover {
+  opacity: 0.7;
+}
+
+/* Fullscreen menu state */
+#fullscreen-menu {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#fullscreen-menu.is-open {
+  display: flex;
+  pointer-events: auto;
+}
+
+/* Accordions (t-7f531a96) */
+.accordion-toggle {
+  cursor: pointer;
+}
+
+.accordion-dropdown {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.accordion.is-open .accordion-dropdown {
+  opacity: 1;
+}
+
+.accordion-toggle img,
+.accordion-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion.is-open .accordion-toggle img,
+.accordion.is-open .accordion-icon {
+  transform: rotate(45deg);
+}
+
+/* Tabs */
+.w-tab-pane {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.w-tab-pane.w--tab-active {
+  display: block;
+  opacity: 1;
+}
+
+/* Custom Lightbox Modal */
+.verneto-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(24, 10, 34, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.verneto-lightbox.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.verneto-lightbox-img {
+  max-width: 88vw;
+  max-height: 84vh;
+  object-fit: contain;
+  border-radius: 4px;
+  transform: scale(0.96);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.verneto-lightbox.is-active .verneto-lightbox-img {
+  transform: scale(1);
+}
+
+.verneto-lightbox-close,
+.verneto-lightbox-prev,
+.verneto-lightbox-next {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.verneto-lightbox-close:hover,
+.verneto-lightbox-prev:hover,
+.verneto-lightbox-next:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.verneto-lightbox-close {
+  top: 24px;
+  right: 24px;
+}
+
+.verneto-lightbox-prev {
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.verneto-lightbox-next {
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Footer CTA: compositor-friendly scroll base (.footer-cta-size / .footer-cta-image) */
+.footer-cta-size {
+  will-change: transform, opacity;
+}
+
+.footer-cta-image {
+  transform: translate3d(0, 0, 0);
+}

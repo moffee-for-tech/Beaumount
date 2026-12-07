@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Page intro, page transitions, scroll progress and scroll reveals
+   Loaded on every page. Works alongside css/animations.css and js/main.js.
+   ========================================================================== */
+
+/* ---------- Curtain (full-screen panel used for intro + page transitions) ---------- */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: #34144b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  /* resting state: parked above the viewport (hidden) */
+  transform: translate3d(0, -100%, 0);
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+/* Covering state, used by page-leave transitions */
+.page-curtain.is-covering {
+  transform: translate3d(0, 0, 0);
+  pointer-events: all;
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Set on <html> before first paint (see inline script in <head>) so the page starts covered */
+html.is-curtain-up .page-curtain {
+  transform: translate3d(0, 0, 0);
+  pointer-events: all;
+  transition: none;
+}
+
+.page-curtain-brand {
+  font-family: "Cabinet Grotesk Variable", "Times New Roman", sans-serif;
+  font-size: clamp(2.5rem, 2rem + 3vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ad9e9e;
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+/* Brand lettering rises in while the curtain holds on first visit */
+html.is-curtain-up .page-curtain-brand {
+  animation: verneto-brand-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* Brand is shown while leaving so the transition feels intentional */
+.page-curtain.is-covering .page-curtain-brand {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease 0.25s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+@keyframes verneto-brand-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- Scroll progress bar ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 1000;
+  background: #34144b;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* ---------- Scroll reveals (opt-in: add data-reveal to any element) ----------
+   Usage:  <div data-reveal>                 fade + rise
+           <div data-reveal="left">          slide in from left
+           <div data-reveal="right">         slide in from right
+           <div data-reveal="zoom">          scale up from 92%
+           <div data-reveal="clip">          wipe open from the bottom
+           <div data-reveal="up" style="--reveal-delay:.2s">   optional delay
+   Only active when js/transitions.js adds .has-reveal to <html>,
+   so content stays visible if JavaScript is off.
+   ------------------------------------------------------------------------- */
+.has-reveal [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    clip-path 1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+
+.has-reveal [data-reveal="left"] {
+  transform: translate3d(-48px, 0, 0);
+}
+
+.has-reveal [data-reveal="right"] {
+  transform: translate3d(48px, 0, 0);
+}
+
+.has-reveal [data-reveal="zoom"] {
+  transform: scale(0.92);
+}
+
+.has-reveal [data-reveal="clip"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0);
+}
+
+.has-reveal [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- Reduced motion: no intro, no transitions, no reveals ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .page-curtain,
+  .page-curtain-brand,
+  html.is-curtain-up .page-curtain-brand {
+    transition: none !important;
+    animation: none !important;
+  }
+  .page-curtain {
+    display: none;
+  }
+  .has-reveal [data-reveal],
+  .has-reveal [data-reveal].is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
