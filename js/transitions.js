@@ -14,7 +14,7 @@
     sessionStorage.setItem("verneto-intro-seen", "1");
   } catch (e) {}
 
-  var hold = reduce ? 0 : firstVisit ? 1000 : 0; // ms the curtain stays fully covering
+  var hold = reduce ? 0 : firstVisit ? 450 : 0; // ms the curtain stays fully covering
   var lift = reduce ? 0 : firstVisit ? 800 : 600; // ms the curtain takes to lift away
 
   // main.js reads this (in seconds) to delay the hero entrance until the curtain has lifted.

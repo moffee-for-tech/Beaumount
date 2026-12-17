@@ -1,3 +1,10 @@
+/* Rosewood palette */
+:root {
+  --_colors---accent-secondary--accent-secondary-default: #592f3b;
+  --_colors---brand-accent-primary--brand-accent-default: #d6a6a1;
+  --_colors---brand-accent-primary--brand-accent-100: #fff5f3;
+}
+
 /* Smooth interactive transitions & IX3-matched animation states */
 
 /* Background video cover behavior */
@@ -319,7 +326,7 @@ video.cover-video {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: rgba(24, 10, 34, 0.92);
+  background: rgba(42, 19, 26, 0.92);
   backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
@@ -396,3 +403,30 @@ video.cover-video {
 .footer-cta-image {
   transform: translate3d(0, 0, 0);
 }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.w-radio:has(input:focus-visible) { outline: 2px solid currentColor; }
+.w-radio:has(input:checked) .w-radio-input {
+  background: #592f3b;
+  box-shadow: inset 0 0 0 3px #fff;
+  border-color: #592f3b;
+}
+.request-status:not(:empty) {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-left: 3px solid currentColor;
+  font: 500 1rem/1.5 system-ui, sans-serif;
+  color: #592f3b;
+  background: #fff5f3;
+}
+
+dialog.verneto-lightbox {
+  border: none;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+dialog.verneto-lightbox:not([open]) { display: none; }
+dialog.verneto-lightbox::backdrop { background: transparent; }

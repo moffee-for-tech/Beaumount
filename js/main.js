@@ -1,6 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scrollEffects = !reducedMotion && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
   // 1. Initialize Lenis Smooth Scroll
-  const lenis = new Lenis({
+  const lenis = reducedMotion || typeof Lenis === "undefined" ? {
+    stop() { document.documentElement.style.overflow = "hidden"; },
+    start() { document.documentElement.style.overflow = ""; }
+  } : new Lenis({
     autoRaf: true,
     autoToggle: true,
     anchors: true,
@@ -11,26 +16,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Ensure background videos autoplay reliably
   document.querySelectorAll("video[autoplay]").forEach((video) => {
+    if (reducedMotion) {
+      video.autoplay = false;
+      video.pause();
+      return;
+    }
     video.muted = true;
     video.playsInline = true;
     const p = video.play();
     if (p && typeof p.catch === "function") p.catch(() => {});
   });
 
-  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+  if (scrollEffects) {
     gsap.registerPlugin(ScrollTrigger);
     if (typeof SplitText !== "undefined") {
       gsap.registerPlugin(SplitText);
     }
 
-    lenis.on("scroll", ScrollTrigger.update);
+    lenis.on?.("scroll", ScrollTrigger.update);
 
     // 2. Radial Text Marquee
     document.querySelectorAll("[data-radial-text-marquee-init]").forEach((wrap) => {
       const text = wrap.querySelector("[data-radial-text-marquee-text]");
       gsap.to(wrap, {
         rotation: 360,
-        duration: 20,
+        duration: 38,
         ease: "none",
         repeat: -1,
         transformOrigin: "center center",
@@ -38,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (text) {
         gsap.to(text, {
           rotation: -360,
-          duration: 20,
+          duration: 38,
           ease: "none",
           repeat: -1,
           transformOrigin: "center center",
@@ -74,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       } else {
         gsap.from(el, {
-          y: 30,
+          y: 14,
           opacity: 0,
           duration: 0.85,
           ease: "power3.out",
@@ -92,10 +102,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const children = Array.from(block.children);
       if (children.length > 0) {
         gsap.from(children, {
-          y: 32,
+          y: 16,
           opacity: 0,
           duration: 0.9,
-          stagger: 0.15,
+          stagger: 0.075,
           ease: "power3.out",
           scrollTrigger: {
             trigger: block,
@@ -112,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .forEach((el) => {
         const isLarge = el.getAttribute("animation-trigger-on-scroll-large") === "true";
         gsap.from(el, {
-          y: isLarge ? 56 : 30,
+          y: isLarge ? 18 : 12,
           opacity: 0,
           duration: isLarge ? 1.0 : 0.8,
           ease: "power3.out",
@@ -220,8 +230,8 @@ document.addEventListener("DOMContentLoaded", () => {
         },
       });
       if (overlay) tl.to(overlay, { opacity: 0, duration: 0.4 }, 0);
-      if (revealImg) tl.fromTo(revealImg, { scale: 0.85 }, { scale: 1, duration: 0.7 }, 0.1);
-      if (largeText) tl.fromTo(largeText, { opacity: 0, x: 32 }, { opacity: 0.85, x: 0, duration: 0.6 }, 0.3);
+      if (revealImg) tl.fromTo(revealImg, { scale: 0.96 }, { scale: 1, duration: 0.7 }, 0.1);
+      if (largeText) tl.fromTo(largeText, { opacity: 0, x: 14 }, { opacity: 0.85, x: 0, duration: 0.6 }, 0.3);
     });
 
     // 8. Section Achievements (t-d072aaa5)
@@ -232,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
           y: 28,
           opacity: 0,
           duration: 0.8,
-          stagger: 0.12,
+          stagger: 0.07,
           ease: "power3.out",
           scrollTrigger: {
             trigger: section,
@@ -276,7 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
           {
             xPercent: 0,
             duration: 1.0,
-            stagger: 0.15,
+            stagger: 0.075,
             ease: "power3.out",
             scrollTrigger: {
               trigger: block,
@@ -354,7 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (img) {
         gsap.from(img, {
-          scale: 0.85,
+          scale: 0.96,
           duration: 0.9,
           ease: "power3.out",
           scrollTrigger: { trigger: cta, start: "top 85%", once: true },
@@ -370,7 +380,7 @@ document.addEventListener("DOMContentLoaded", () => {
           y: 24,
           opacity: 0,
           duration: 0.6,
-          stagger: 0.15,
+          stagger: 0.075,
           ease: "power3.out",
           scrollTrigger: { trigger: list, start: "top 85%", once: true },
         });
@@ -384,7 +394,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const heroHeading = document.querySelector(".heading.is-hero-video, .is-hero-basic-title, .heading-split");
     if (heroHeading) {
       gsap.from(heroHeading, {
-        y: 36,
+        y: 18,
         opacity: 0,
         duration: 1.0,
         delay: introDelay + 0.15,
@@ -399,7 +409,7 @@ document.addEventListener("DOMContentLoaded", () => {
       gsap.to(heroDisplayReveal, { yPercent: 100, duration: 1.0, delay: introDelay + 0.25, ease: "power3.inOut" });
     }
     if (heroDisplayImg) {
-      gsap.fromTo(heroDisplayImg, { scale: 1.35 }, { scale: 1, duration: 1.8, delay: introDelay + 0.2, ease: "power3.out" });
+      gsap.fromTo(heroDisplayImg, { scale: 1.07 }, { scale: 1, duration: 1.8, delay: introDelay + 0.2, ease: "power3.out" });
     }
 
     // Hero Split Curtain (t-427884b4)
@@ -449,22 +459,72 @@ document.addEventListener("DOMContentLoaded", () => {
         gsap.set(thumbs[0], { opacity: 1 });
       }
       let activeSlide = 0;
-      const cycleSlide = () => {
-        const nextSlide = (activeSlide + 1) % slides.length;
-        gsap.to(slides[activeSlide], { opacity: 0, scale: 1.15, duration: 1.4, ease: "power2.inOut" });
+      const cycleSlide = (nextSlide = (activeSlide + 1) % slides.length) => {
+        if (nextSlide === activeSlide) return;
+        gsap.to(slides[activeSlide], { opacity: 0, scale: 1.045, duration: 1.4, ease: "power2.inOut" });
         gsap.fromTo(slides[nextSlide], { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.inOut" });
         if (thumbs[activeSlide]) gsap.to(thumbs[activeSlide], { opacity: 0.3, duration: 0.6 });
         if (thumbs[nextSlide]) gsap.to(thumbs[nextSlide], { opacity: 1, duration: 0.6 });
         if (timelineBar) {
-          gsap.fromTo(timelineBar, { xPercent: -100 }, { xPercent: 100, duration: 4.0, ease: "none" });
+          gsap.fromTo(timelineBar, { xPercent: -100 }, { xPercent: 100, duration: 6.0, ease: "none" });
         }
         activeSlide = nextSlide;
       };
       if (timelineBar) {
-        gsap.fromTo(timelineBar, { xPercent: -100 }, { xPercent: 100, duration: 4.0, ease: "none" });
+        gsap.fromTo(timelineBar, { xPercent: -100 }, { xPercent: 100, duration: 6.0, ease: "none" });
       }
-      setInterval(cycleSlide, 4200);
+      let timer = setInterval(cycleSlide, 6000);
+      thumbs.forEach((thumb, index) => {
+        if (!slides[index]) return;
+        keyboardButton(thumb);
+        thumb.setAttribute("aria-label", "Show slide " + (index + 1));
+        thumb.style.cursor = "pointer";
+        thumb.addEventListener("click", () => {
+          clearInterval(timer);
+          cycleSlide(index);
+          timer = setInterval(cycleSlide, 6000);
+        });
+      });
     }
+  }
+
+  // One focal point per section. Leave the content visible until it enters
+  // the viewport, so interrupted animation and anchor jumps remain readable.
+  if (!reducedMotion && "IntersectionObserver" in window && Element.prototype.animate) {
+    const sections = "section, footer, .footer, [class^='section-'], [class^='hero-']";
+    const managed = [
+      '[animation-trigger-lines="true"]', '[data-block-scroll-in="true"]',
+      '[animation-trigger-on-scroll="true"]', '[animation-trigger-on-scroll-large="true"]',
+      '[animation-reveal="true"]', '.specialty-link', '.large-listing-item',
+      '.stats-cms-list', '.section-reveal', '.section-achievements', '.section-cta-compact',
+      '.section-typo-titles', '.footer-cta-size', '.hero-video', '.hero-split', '.hero-display',
+      '.is-hero-basic-title', '.heading-split', '.parallax-wrap', '.full-parallax-wrap'
+    ].join(",");
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const target = entry.target;
+        observer.unobserve(target);
+        if (entry.boundingClientRect.top < 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) continue;
+        const photo = target.matches("img");
+        const mobile = innerWidth < 768;
+        const start = photo
+          ? { opacity: 0.68, clipPath: "inset(0 0 5% 0)" }
+          : { opacity: 0.35, translate: mobile ? "0 7px" : "0 13px" };
+        target.animate([start, {}], {
+          duration: mobile ? 470 : photo ? 820 : 680,
+          easing: "cubic-bezier(.22, .75, .25, 1)"
+        });
+      }
+    }, {rootMargin: "0px 0px -4% 0px"});
+    document.querySelectorAll(sections).forEach(section => {
+      if (section.parentElement.closest(sections) || section.matches(".section-bg-color, .section-color")) return;
+      const target = section.querySelector("h1,h2,h3,blockquote,.heading,.footer-logo") ||
+        section.querySelector("p, .paragraph, img");
+      if (!target || target.closest("[data-reveal]")) return;
+      if (scrollEffects && (target.closest(managed) || target.querySelector(managed))) return;
+      observer.observe(target);
+    });
   }
 
   // 17. Floating Form Labels
@@ -474,22 +534,32 @@ document.addEventListener("DOMContentLoaded", () => {
     const label = wrap.querySelector(".field-label:not(.is-radio)");
     if (!label) return;
 
-    if (typeof gsap !== "undefined") {
+    if (!reducedMotion && typeof gsap !== "undefined") {
       gsap.set(label, { transformOrigin: "left top" });
     }
 
+    if (reducedMotion || typeof gsap === "undefined") {
+      label.style.transformOrigin = "left top";
+      const syncLabel = () => {
+        label.style.transform = field.value || field === document.activeElement
+          ? "translateY(-18px) scale(.75)" : "";
+      };
+      syncLabel();
+      ["focus","blur","input"].forEach(event => field.addEventListener(event, syncLabel));
+      return;
+    }
     const moveUp = () => {
-      if (typeof gsap !== "undefined") {
+      if (!reducedMotion && typeof gsap !== "undefined") {
         gsap.to(label, { y: -18, scale: 0.75, duration: 0.3, ease: "power2.out", overwrite: "auto" });
       }
     };
     const moveDown = () => {
-      if (typeof gsap !== "undefined") {
+      if (!reducedMotion && typeof gsap !== "undefined") {
         gsap.to(label, { y: 0, scale: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
       }
     };
 
-    if (field.value && field.value.trim().length > 0 && typeof gsap !== "undefined") {
+    if (field.value && field.value.trim().length > 0 && !reducedMotion && typeof gsap !== "undefined") {
       gsap.set(label, { y: -18, scale: 0.75 });
     }
 
@@ -498,11 +568,22 @@ document.addEventListener("DOMContentLoaded", () => {
       if (field.value.trim().length === 0) moveDown();
     });
     field.addEventListener("change", () => {
-      if (field.value.trim().length > 0 && document.activeElement !== field && typeof gsap !== "undefined") {
+      if (field.value.trim().length > 0 && document.activeElement !== field && !reducedMotion && typeof gsap !== "undefined") {
         gsap.set(label, { y: -18, scale: 0.75 });
       }
     });
   });
+
+  function keyboardButton(el) {
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
 
   // 18. Fullscreen Mega-Menu Toggle
   const burgerBtn = document.querySelector(".burger-menu");
@@ -510,14 +591,22 @@ document.addEventListener("DOMContentLoaded", () => {
   let isMenuOpen = false;
 
   if (burgerBtn && fullscreenMenu) {
+    keyboardButton(burgerBtn);
+    burgerBtn.setAttribute("aria-expanded", "false");
+    burgerBtn.setAttribute("aria-controls", fullscreenMenu.id);
+    fullscreenMenu.inert = true;
     const toggleMenu = (open) => {
       isMenuOpen = typeof open === "boolean" ? open : !isMenuOpen;
+      fullscreenMenu.inert = !isMenuOpen;
+      burgerBtn.setAttribute("aria-expanded", String(isMenuOpen));
+      burgerBtn.setAttribute("aria-label", isMenuOpen ? "Close navigation menu" : "Open navigation menu");
+      if (!isMenuOpen) burgerBtn.focus({preventScroll:true});
       burgerBtn.classList.toggle("is-open", isMenuOpen);
 
       if (isMenuOpen) {
         fullscreenMenu.classList.add("is-open");
         lenis.stop();
-        if (typeof gsap !== "undefined") {
+        if (!reducedMotion && typeof gsap !== "undefined") {
           gsap.killTweensOf(fullscreenMenu);
           gsap.fromTo(fullscreenMenu, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power3.out" });
           const links = fullscreenMenu.querySelectorAll(".menu-main-link, .menu-small-link, .menu-contacts");
@@ -531,7 +620,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       } else {
         lenis.start();
-        if (typeof gsap !== "undefined") {
+        if (!reducedMotion && typeof gsap !== "undefined") {
           gsap.to(fullscreenMenu, {
             opacity: 0,
             duration: 0.35,
@@ -569,8 +658,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const dropdown = accordion.querySelector(".accordion-dropdown");
     if (!toggle || !dropdown) return;
 
+    keyboardButton(toggle);
+    toggle.setAttribute("aria-expanded", "false");
+    dropdown.inert = true;
+    window.addEventListener("resize", () => {
+      if (!dropdown.inert) dropdown.style.maxHeight = dropdown.scrollHeight + "px";
+    });
     toggle.addEventListener("click", () => {
       const willOpen = !accordion.classList.contains("is-open");
+      toggle.setAttribute("aria-expanded", String(willOpen));
+      dropdown.inert = !willOpen;
       accordion.classList.toggle("is-open", willOpen);
       dropdown.style.maxHeight = willOpen ? dropdown.scrollHeight + "px" : "0px";
     });
@@ -582,8 +679,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const panes = tabsContainer.querySelectorAll(".w-tab-pane");
 
     links.forEach((link) => {
+      keyboardButton(link);
+      link.setAttribute("aria-pressed", String(link.classList.contains("w--current")));
       link.addEventListener("click", (e) => {
         e.preventDefault();
+        links.forEach(item => item.setAttribute("aria-pressed", String(item === link)));
         const targetTab = link.getAttribute("data-w-tab");
         links.forEach((l) => l.classList.remove("w--current"));
         panes.forEach((p) => p.classList.remove("w--tab-active"));
@@ -601,7 +701,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // 21. Lightbox (.w-lightbox)
   const lightboxLinks = Array.from(document.querySelectorAll("a.w-lightbox"));
   if (lightboxLinks.length > 0) {
-    const modal = document.createElement("div");
+    const modal = document.createElement("dialog");
+    modal.setAttribute("aria-label", "Photo gallery");
     modal.className = "verneto-lightbox";
     modal.innerHTML = `
       <button class="verneto-lightbox-close" aria-label="Close">&times;</button>
@@ -628,10 +729,12 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const closeModal = () => {
+      modal.close();
       modal.classList.remove("is-active");
       lenis.start();
     };
 
+    modal.addEventListener("cancel", closeModal);
     btnClose.addEventListener("click", closeModal);
     btnPrev.addEventListener("click", () => showItem(currentIndex - 1));
     btnNext.addEventListener("click", () => showItem(currentIndex + 1));
@@ -669,23 +772,63 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
         currentGroup = groups[group];
         showItem(itemIdx);
+        modal.showModal();
         modal.classList.add("is-active");
         lenis.stop();
       });
     });
   }
 
-  // 22. Form submission handler
-  document.querySelectorAll("form").forEach((form) => {
-    form.addEventListener("submit", (e) => {
+  // Confirm only after the server has written the request.
+  document.querySelectorAll("form").forEach(form => {
+    const submit = form.querySelector('[type="submit"]');
+    const emailOnly = false;
+    if (emailOnly) submit.value = "Prepare email request";
+    const status = document.createElement("p");
+    status.setAttribute("role", "status");
+    status.className = "request-status";
+    form.after(status);
+    form.addEventListener("submit", async e => {
       e.preventDefault();
-      const wrap = form.closest(".w-form");
-      if (wrap) {
-        const done = wrap.querySelector(".w-form-done");
-        if (done) {
-          form.style.display = "none";
-          done.style.display = "block";
+      if (submit.disabled) return;
+      const data = Object.fromEntries(new FormData(form));
+      const booking = "Phone" in data;
+      data.kind = booking ? "appointment" : "newsletter";
+      if (booking) data.Message += "\nRequested from " + location.pathname;
+      if (emailOnly) {
+        const subject = booking ? "Appointment request" : "Newsletter signup request";
+        const body = Object.entries(data)
+          .filter(([key]) => !["GDPR", "kind"].includes(key))
+          .map(([key, value]) => key + ": " + value).join("\r\n");
+        const draft = document.createElement("a");
+        draft.href = "mailto:founders@albiswis.com?subject=" + encodeURIComponent(subject)
+          + "&body=" + encodeURIComponent(body);
+        draft.textContent = "Open email draft";
+        draft.style.textDecoration = "underline";
+        status.replaceChildren(draft, " and send it to founders@albiswis.com. Nothing has been sent yet.");
+        draft.focus();
+        return;
+      }
+      submit.disabled = true;
+      status.textContent = "Sending�";
+      try {
+        const response = await fetch("/api/requests", {
+          method: "POST", headers: {"Content-Type":"application/json"},
+          body: JSON.stringify(data), signal: AbortSignal.timeout(15000)
+        });
+        if (response.status === 422) {
+          status.textContent = "Check your email and required fields. Phone numbers need at least seven digits.";
+          return;
         }
+        if (!response.ok || !(await response.json()).saved) throw Error();
+        form.style.display = "none";
+        status.textContent = booking
+          ? "Request received. Your appointment still needs confirmation from the salon."
+          : "Thank you. Your newsletter signup request has been received.";
+      } catch {
+        status.textContent = "We could not confirm receipt. Please try again or email founders@albiswis.com.";
+      } finally {
+        submit.disabled = false;
       }
     });
   });

@@ -8,7 +8,7 @@
   position: fixed;
   inset: 0;
   z-index: 2147483000;
-  background: #34144b;
+  background: var(--_colors---accent-secondary--accent-secondary-default);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -38,7 +38,7 @@ html.is-curtain-up .page-curtain {
   font-size: clamp(2.5rem, 2rem + 3vw, 5rem);
   line-height: 1;
   letter-spacing: -0.02em;
-  color: #ad9e9e;
+  color: var(--_colors---brand-accent-primary--brand-accent-default);
   opacity: 0;
   transform: translate3d(0, 24px, 0);
 }
@@ -74,7 +74,7 @@ html.is-curtain-up .page-curtain-brand {
   right: 0;
   height: 2px;
   z-index: 1000;
-  background: #34144b;
+  background: var(--_colors---accent-secondary--accent-secondary-default);
   transform-origin: 0 50%;
   transform: scaleX(0);
   pointer-events: none;
@@ -140,5 +140,17 @@ html.is-curtain-up .page-curtain-brand {
     transform: none !important;
     clip-path: none !important;
     transition: none !important;
+  }
+}
+
+/* Keep entrance masks from covering imagery when motion is disabled. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-display-image-reveal, .hero-split-image-reveal,
+  .hero-display-text.is-2nd, .hero-display-text.is-3rd,
+  .slider-timeline, .scroll-progress { display: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
   }
 }
